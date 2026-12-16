@@ -33,6 +33,8 @@ Rectangle {
   // widget -- a circle scrolls, a square tiles, a triangle floats -- and morphs
   // when Super+L cycles it. "random" is Caelestia's random shape.
   readonly property bool layoutShape: cfg.focusedShape === "layout"
+  // ...and a right click on it cycles the layout (bar.workspaces.layoutRightClick).
+  readonly property bool layoutClick: layoutShape && cfg.layoutRightClick
   readonly property string activeMode: layoutShape ? LayoutModes.modeOf(activeId) : ""
   function shapeForMode(mode) {
     if (!mode) return ""
@@ -317,12 +319,12 @@ Rectangle {
 
     // Caelestia: clicking the focused workspace toggles the default special
     // workspace, which on Omarchy is the scratchpad. With the layout shape on,
-    // a right click on it cycles the layout, which Omarchy's own widget does
-    // on a left click of its glyph.
+    // a right click on it can cycle the layout (layoutClick), which Omarchy's
+    // own widget does on a left click of its glyph.
     MouseArea {
       anchors.fill: parent
       cursorShape: Qt.PointingHandCursor
-      acceptedButtons: root.layoutShape ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+      acceptedButtons: root.layoutClick ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
       onClicked: function(e) {
         const p = mapToItem(list, e.x, e.y)
         const it = list.childAt(p.x, p.y)

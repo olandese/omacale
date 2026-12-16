@@ -427,10 +427,11 @@ var subpages = {
         { value: "shapes", label: "Shapes", icon: "category" },
         { value: "numbers", label: "Numbers", icon: "pin" }
       ] },
-      { type: "select", key: "bar.workspaces.focusedShape", label: "Focused shape", subtext: "Random, or the workspace's layout: a circle scrolls, a square tiles, a triangle floats. Right-click it to cycle the layout", options: [
+      { type: "select", key: "bar.workspaces.focusedShape", label: "Focused shape", subtext: "Layout: a circle scrolls, a square tiles, a triangle floats", options: [
         { value: "random", label: "Random", icon: "shuffle" },
         { value: "layout", label: "Layout", icon: "view_column" }
       ], when: { key: "bar.workspaces.display", value: "shapes" } },
+      { type: "toggle", key: "bar.workspaces.layoutRightClick", label: "Right-click cycles layout", subtext: "Right-click the focused workspace to switch its layout, as Super+L does", when: [{ key: "bar.workspaces.display", value: "shapes" }, { key: "bar.workspaces.focusedShape", value: "layout" }] },
       { type: "toggle", key: "bar.workspaces.activeIndicator", label: "Active indicator" },
       { type: "toggle", key: "bar.workspaces.activeTrail", label: "Active trail", subtext: "The indicator's trailing edge lags behind" },
       { type: "toggle", key: "bar.workspaces.occupiedBg", label: "Occupied background", subtext: "Highlight runs of occupied workspaces" },
