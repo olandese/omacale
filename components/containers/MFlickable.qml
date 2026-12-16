@@ -24,5 +24,5 @@ Flickable {
 
   // Settings › Motion › Scroll speed; does nothing at 1. A property, not a
   // child: a child would land in the content.
-  readonly property Item wheelSpeed: WheelSpeed { view: root }
+  readonly property QtObject wheelSpeed: WheelSpeed { view: root }
 }
