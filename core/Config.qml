@@ -195,6 +195,7 @@ QtObject {
           property bool enabled: true
           property bool showIcon: true
           property bool showDate: false
+          property bool showMonth: false
           property bool showSeconds: false
           property bool background: false
         }
