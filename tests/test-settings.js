@@ -38,15 +38,15 @@ test("search finds the moved rows on their new pages", () => {
   assert.deepStrictEqual(found("cursor size").map(x => x[0].split(" › ").slice(0, 2).join(" › ")), ["Display › Text and cursor"])
 })
 test("search results sit under their full path", () => {
-  assert.deepStrictEqual(found("focused shape"), [["Panels › Taskbar › Workspaces", "Focused shape"]])
-  assert.deepStrictEqual(found("scroll speed"), [["Motion › Timing", "Scroll speed"]])
+  assert.deepStrictEqual(found("active trail"), [["Panels › Taskbar › Workspaces", "Active trail"]])
+  assert.deepStrictEqual(found("animation duration"), [["Motion › Timing", "Animation duration"]])
   for (const r of M.searchRows("e")) assert.ok(r.type !== "section" || !/ › .* › .* › .* › /.test(r.text), r.text)
 })
 test("each part of a search header opens its page", () => {
   const head = q => M.searchRows(q).find(r => r.type === "section")
   const parts = h => [...h.trail].map(t => [t.label, [...t.pages].join("/"), t.section || ""])
-  assert.deepStrictEqual(parts(head("focused shape")), [["Panels", "panels", ""], ["Taskbar", "panels/taskbar", ""], ["Workspaces", "panels/taskbar/workspaces", ""]])
-  assert.deepStrictEqual(parts(head("scroll speed")), [["Motion", "liquid", ""], ["Timing", "liquid", "Timing"]])
+  assert.deepStrictEqual(parts(head("active trail")), [["Panels", "panels", ""], ["Taskbar", "panels/taskbar", ""], ["Workspaces", "panels/taskbar/workspaces", ""]])
+  assert.deepStrictEqual(parts(head("animation duration")), [["Motion", "liquid", ""], ["Timing", "liquid", "Timing"]])
   // Every header's last page is the page that holds the rows under it.
   let page = null
   for (const r of M.searchRows("e")) {
